@@ -129,6 +129,14 @@ End G-code:
 END_PRINT
 ```
 
+Timelapse (moonraker-timelapse): Cura has no layer change G-code in the machine settings, so add it
+via **Extensions → Post Processing → Modify G-Code → Add a script → Insert at layer change** and set
+**G-code to insert** to (keep **When to insert** at *Before layer change*):
+```
+TIMELAPSE_TAKE_FRAME
+```
+Leave this out if `[include timelapse.cfg]` was removed (e.g. on OctoPrint), otherwise Klipper reports `Unknown command` at every layer.
+
 ## Calibration
 
 The extruder values in `variables.cfg` override the values in `printer.cfg`. They are applied
