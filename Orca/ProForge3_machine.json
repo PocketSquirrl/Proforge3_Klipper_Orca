@@ -139,5 +139,6 @@
     ],
     "machine_start_gcode": "START_PRINT EXTRUDER_TEMP={first_layer_temperature[initial_tool]} BED_TEMP=[first_layer_bed_temperature]\nM83 ; relative extrusion (START_PRINT switches to M82 internally)\nG92 E0\n",
     "machine_end_gcode": "END_PRINT\n",
-    "machine_pause_gcode": "PAUSE\n"
+    "machine_pause_gcode": "PAUSE\n",
+    "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]\nTIMELAPSE_TAKE_FRAME ; timelapse frame (does nothing if timelapse is disabled)\n"
 }
