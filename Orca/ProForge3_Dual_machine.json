@@ -154,7 +154,7 @@
         "Normal Lift",
         "Normal Lift"
     ],
-    "machine_start_gcode": "START_PRINT EXTRUDER_TEMP={first_layer_temperature[initial_tool]} BED_TEMP=[first_layer_bed_temperature] TOOL={initial_tool} BOTH_TOOLS_USED={if is_extruder_used[0] and is_extruder_used[1]}1{else}0{endif}\nM83 ; relative extrusion (START_PRINT schaltet intern auf M82)\nG92 E0\n",
+    "machine_start_gcode": "START_PRINT EXTRUDER_TEMP={first_layer_temperature[initial_tool]} BED_TEMP=[first_layer_bed_temperature] TOOL={initial_tool} BOTH_TOOLS_USED={if is_extruder_used[0] and is_extruder_used[1]}1{else}0{endif}\nM83 ; relative extrusion (START_PRINT switches to M82 internally)\nG92 E0\n",
     "machine_end_gcode": "END_PRINT\n",
     "machine_pause_gcode": "PAUSE\n",
     "extruder_colour": [
@@ -163,7 +163,7 @@
     ],
     "single_extruder_multi_material": "0",
     "manual_filament_change": "0",
-    "change_filament_gcode": "{if previous_extruder >= 0}\n; Werkzeugwechsel T[previous_extruder] -> T[next_extruder]\n; Standby und Vorheizen macht Orca (Ooze prevention / Preheat time)\nG91\nG1 Z5 F600 ; Abstand zum Druck halten\nG90\nG1 Y-7 F6000 ; vor das Bett fahren\n{if layer_num < 1}M109 T[next_extruder] S{nozzle_temperature_initial_layer[next_extruder]}{else}M109 T[next_extruder] S{nozzle_temperature[next_extruder]}{endif} ; erst heizen, Duese noch hinter dem Schild\nT[next_extruder]\nG1 E-2 F2400 ; neue Duese zurueckziehen, keine Faeden auf dem Weg zum Turm\n{if enable_prime_tower}; oben bleiben: Orca faehrt zum Reinigungsturm und senkt dort ab\n{else}G91\nG1 Z-5 F600\nG90\n{endif}G92 E0\n{endif}\n",
+    "change_filament_gcode": "{if previous_extruder >= 0}\n; tool change T[previous_extruder] -> T[next_extruder]\n; standby and preheating are handled by Orca (Ooze prevention / Preheat time)\nG91\nG1 Z5 F600 ; keep clear of the print\nG90\nG1 Y-7 F6000 ; move in front of the bed\n{if layer_num < 1}M109 T[next_extruder] S{nozzle_temperature_initial_layer[next_extruder]}{else}M109 T[next_extruder] S{nozzle_temperature[next_extruder]}{endif} ; heat first, nozzle still behind the shield\nT[next_extruder]\nG1 E-2 F2400 ; retract the new nozzle, no stringing on the way to the tower\n{if enable_prime_tower}; stay up: Orca moves to the prime tower and lowers there\n{else}G91\nG1 Z-5 F600\nG90\n{endif}G92 E0\n{endif}\n",
     "retract_length_toolchange": [
         "4",
         "4"

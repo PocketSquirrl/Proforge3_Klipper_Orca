@@ -137,7 +137,7 @@
     "z_hop_types": [
         "Normal Lift"
     ],
-    "machine_start_gcode": "START_PRINT EXTRUDER_TEMP={first_layer_temperature[initial_tool]} BED_TEMP=[first_layer_bed_temperature]\nM83 ; relative extrusion (START_PRINT schaltet intern auf M82)\nG92 E0\n",
+    "machine_start_gcode": "START_PRINT EXTRUDER_TEMP={first_layer_temperature[initial_tool]} BED_TEMP=[first_layer_bed_temperature]\nM83 ; relative extrusion (START_PRINT switches to M82 internally)\nG92 E0\n",
     "machine_end_gcode": "END_PRINT\n",
     "machine_pause_gcode": "PAUSE\n"
 }
