@@ -99,6 +99,9 @@ Enter the full path in `[mcu]` → `serial:` of `printer.cfg`.
        (they point to `~/printer_data/...`, the Moonraker/KIAUH layout).
 4. Restart Klipper and run the calibration below.
 
+After a Klipper update (Mainsail → Machine → Update Manager) the web interface may report
+"MCU Protocol error". Then build and flash the firmware again (steps 2 and 3).
+
 ## Slicer
 
 The slicer only calls `START_PRINT` and `END_PRINT`; heating, homing, bed mesh and the purge line are done by the macros.
