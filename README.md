@@ -1,9 +1,6 @@
 # Proforge3_Klipper
 Klipper config and slicer profiles for Makertech3D's ProForge 3 printer with a BigTreeTech SKR 2 board.
 
-If you want to install Klipper on your ProForge I advise you to follow this tutorial first and then come back for the config files:
-https://youtu.be/asorUZrFYE0
-
 The config assumes you have wired the printer EXACTLY how it's done in the manual.
 
 ## Contents
@@ -19,24 +16,74 @@ Implemented upgrades:
 - Dual nozzle (DSH) with servo tool change
 - Enclosure fan (`Enclosure_Fan` on PB5, on during prints)
 
-To do:
-- add Enclosure Upgrade (as soon as the manual is online)
-- add config for the 24V bed
+Not implemented:
+- 24V bed
 
-## Firmware (SKR 2)
+## Installation
 
-- Compile Klipper for the **STM32F407** with a **"32KiB bootloader"**. Boards shipped since late 2021
-  may have an **STM32F429** instead, then compile for that one (also "32KiB bootloader").
-  Check the chip on your board.
-- `make flash` does not work on the SKR 2. After `make`, copy `out/klipper.bin` to an SD card,
-  rename it to `firmware.bin` and restart the board with that SD card.
-- The first revision of the SKR 2 has a flaw that can damage itself and other boards.
-  Make sure your board is not affected before using it.
+These steps use MainsailOS, which already contains Klipper, Moonraker, Mainsail and moonraker-timelapse.
+
+### 1. Install MainsailOS on the Raspberry Pi
+
+1. Start the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) and choose
+   **Other specific-purpose OS → 3D printing → Mainsail OS** (the version for your Pi).
+2. In the OS customisation set hostname, user name and password, Wi-Fi (or use a LAN cable,
+   which is more reliable) and enable SSH.
+3. Flash the SD card, put it into the Pi and boot it. After a few minutes Mainsail is available
+   at `http://<hostname>.local` (e.g. `http://mainsailos.local`).
+
+### 2. Build the Klipper firmware for the SKR 2
+
+The firmware must match the Klipper version on the Pi, so build it on the Pi itself instead of
+using a prebuilt `firmware.bin`.
+
+1. Connect via SSH: `ssh <user>@<hostname>.local`
+2. ```
+   cd ~/klipper
+   make menuconfig
+   ```
+   Set:
+   - Enable extra low-level configuration options
+   - Micro-controller Architecture: **STMicroelectronics STM32**
+   - Processor model: **STM32F407** (boards shipped since late 2021 may have an **STM32F429**,
+     check the large chip on the board)
+   - Bootloader offset: **32KiB bootloader** (should be default)
+   - Clock Reference: **8 MHz crystal** (should be default)
+   - Communication interface: **USB (on PA11/PA12)** (should be default)
+
+   Save with `Q` → `Y`.
+3. ```
+   make clean
+   make
+   ```
+   The firmware is now in `~/klipper/out/klipper.bin`.
+
+### 3. Flash the SKR 2
+
+`make flash` does not work on the SKR 2. Use the SD card instead:
+
+1. Copy `out/klipper.bin` to your computer (e.g. with `scp` or WinSCP) and from there onto an
+   empty, FAT32 formatted micro SD card. Rename it to **`firmware.bin`**.
+2. Switch the printer off, insert the card into the SKR 2 and switch it on. Wait about a minute.
+3. If the file on the card has been renamed to `FIRMWARE.CUR`, flashing worked.
+
+The first revision of the SKR 2 has a flaw that can damage itself and other boards.
+Make sure your board is not affected before using it.
+
+### 4. Find the MCU serial
+
+Connect the SKR 2 to the Pi via USB and run on the Pi:
+```
+ls /dev/serial/by-id/
+```
+The output looks like `usb-Klipper_stm32f407xx_XXXXXXXXXXXXXXXXXXXXXXXX-if00`.
+Enter the full path in `[mcu]` → `serial:` of `printer.cfg`.
 
 ## Setup
 
-1. Copy the three files of `SingleNozzle/` or `DualNozzle/` to your Klipper config folder.
-2. Enter your MCU serial in `[mcu]`. You get it with `ls /dev/serial/by-id/`.
+1. In Mainsail open **Machine** and upload the three files of `SingleNozzle/` or `DualNozzle/`
+   to the config folder (replace the existing `printer.cfg`).
+2. Enter your MCU serial in `[mcu]` (see above).
 3. The config uses a web interface that runs on Moonraker. Depending on what you use:
    - **Mainsail / Fluidd:** nothing to change. `mainsail.cfg` (or the Fluidd equivalent) and
      `timelapse.cfg` (moonraker-timelapse) are included at the top of `printer.cfg`.
