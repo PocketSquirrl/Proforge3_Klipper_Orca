@@ -133,8 +133,7 @@ recalibrated for each printer, see
 
 The custom thermistor curve was checked against Marlin's thermistor table 560 (single and dual firmware, 4.7k pullup):
 the deviation is about -9 to +3 K between 100 and 360 °C. At 400 °C Klipper reads about 11 K too high,
-so it shuts down slightly earlier. The file `thermistor_560 2.h` in the Marlin sources is a different curve
-(25-50 K lower) and is not used by Marlin.
+so it shuts down slightly earlier.
 
 ### Parameter reference
 
