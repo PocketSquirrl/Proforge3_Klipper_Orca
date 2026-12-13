@@ -88,6 +88,36 @@ The extruder values in `variables.cfg` override the values in `printer.cfg`. The
 at Klipper start or with `APPLY_EXTRUDER_VARS`. Note: `SAVE_VARIABLE` rewrites `variables.cfg`
 and removes its comments.
 
+### Z offset (probe)
+
+`z_offset` in `[probe]` is set to `0`, so the nozzle stays above the bed until it is calibrated.
+Calibrate it before the first print.
+
+> **Heat the bed and the nozzle to print temperature first!** Bed and nozzle expand when heated,
+> so a Z offset calibrated cold is off by several hundredths of a millimeter. Also remove any
+> filament residue from the nozzle tip.
+
+1. Heat up and wait until both temperatures are reached (example values for PLA):
+   ```
+   M190 S60
+   M109 S210
+   ```
+   Wait a few more minutes after that so the bed is evenly warm.
+2. Home all axes: `G28`
+3. Start the calibration: `PROBE_CALIBRATE`. The bed is probed, then the nozzle moves over the probed spot.
+4. Put a sheet of paper under the nozzle and lower it with `TESTZ Z=-0.1` (finer: `Z=-0.025`,
+   up again with a positive value) until the paper drags slightly when you move it.
+   Mainsail and Fluidd show buttons for this during the calibration.
+5. `ACCEPT`, then `SAVE_CONFIG`. The value is stored in the `SAVE_CONFIG` block at the end of
+   `printer.cfg`, and the `z_offset` line in `[probe]` is commented out.
+
+Fine-tuning during a print: adjust the first layer with babystepping in the web interface
+(or `SET_GCODE_OFFSET Z_ADJUST=-0.02 MOVE=1`), then run `Z_OFFSET_APPLY_PROBE` and `SAVE_CONFIG`
+after the print to take over the change.
+
+Dual nozzle: calibrate with T0 active. There is no separate Z offset for T1, so both nozzles must be
+mounted at the same height (check with a sheet of paper under both nozzles).
+
 ### Rotation distance (extruder steps)
 
 1. Mark the filament 120 mm below the filament sensor.
